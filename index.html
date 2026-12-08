@@ -6,221 +6,217 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>FoodExpress</title>
+  <title>FoodExpress</title>
 
-<style>
+  <style>
 
-body {
+    * { box-sizing: border-box; }
 
-  margin: 0;
+    body {
 
-  font-family: Arial, sans-serif;
+      margin: 0;
 
-  background: #f5f5f5;
+      font-family: Arial, sans-serif;
 
-  color: #222;
+      background: #f7f7f7;
 
-}
+      color: #222;
 
-header {
+    }
 
-  background: #ff7138;
+    header {
 
-  color: white;
+      background: #e85d24;
 
-  padding: 25px;
+      color: white;
 
-  text-align: center;
+      text-align: center;
 
-}
+      padding: 24px 12px;
 
-main {
+    }
 
-  max-width: 600px;
+    main {
 
-  margin: auto;
+      max-width: 650px;
 
-  padding: 18px;
+      margin: 20px auto;
 
-}
+      padding: 16px;
 
-.item, .panel {
+    }
 
-  background: white;
+    .card {
 
-  padding: 18px;
+      background: white;
 
-  margin: 14px 0;
+      padding: 16px;
 
-  border-radius: 14px;
+      margin-bottom: 14px;
 
-}
+      border-radius: 12px;
 
-button {
+      box-shadow: 0 2px 8px #00000012;
 
-  background: #ff7138;
+    }
 
-  color: white;
+    button {
 
-  border: none;
+      background: #e85d24;
 
-  border-radius: 9px;
+      color: white;
 
-  padding: 12px 18px;
+      border: 0;
 
-  font-size: 15px;
+      border-radius: 8px;
 
-}
+      padding: 12px 16px;
 
-input {
+      font-size: 16px;
 
-  padding: 12px;
+      cursor: pointer;
 
-  width: 90%;
+    }
 
-  border: 1px solid #ddd;
+    button:disabled { opacity: .6; }
 
-  border-radius: 8px;
+    .secondary {
 
-}
+      background: #666;
 
-</style>
+      margin-left: 8px;
+
+    }
+
+    #result {
+
+      overflow-wrap: anywhere;
+
+      line-height: 1.5;
+
+    }
+
+  </style>
 
 </head>
 
 <body>
 
-<header>
+  <header>
 
-<h1>🍔 FoodExpress</h1>
+    <h1>🍕 FoodExpress</h1>
 
-<p>Dein Lieblingsessen direkt zu dir!</p>
+    <p>Leckeres Essen einfach bestellen</p>
 
-</header>
+  </header>
 
-<main>
+  <main>
 
-<h2>Unsere Speisekarte</h2>
+    <section class="card">
 
-<div class="item">
+      <h2>Unsere Speisekarte</h2>
 
-<h3>🍕 Pizza Margherita</h3>
+      <p>🍕 Pizza Margherita – 8,50 €</p>
 
-<p>8,50 €</p>
+      <p>🍔 Cheeseburger – 7,50 €</p>
 
-<button onclick="add('Pizza Margherita')">Hinzufügen</button>
+      <p>🍟 Pommes – 3,50 €</p>
 
-</div>
+    </section>
 
-<div class="item">
+    <section class="card">
 
-<h3>🍔 Cheeseburger</h3>
+      <h2>Standort teilen</h2>
 
-<p>7,50 €</p>
+      <p>
 
-<button onclick="add('Cheeseburger')">Hinzufügen</button>
+        Wenn du zustimmst, wird dein aktueller Standort an
 
-</div>
+        <strong>[Name des Empfängers]</strong> übermittelt, damit
 
-<div class="item">
+        diese Person ihn sehen kann. Die Freigabe ist freiwillig.
 
-<h3>🍟 Pommes</h3>
+      </p>
 
-<p>3,00 €</p>
+      <button id="shareButton">Standort freigeben</button>
 
-<button onclick="add('Pommes')">Hinzufügen</button>
+      <button id="cancelButton" class="secondary">Nein danke</button>
 
-</div>
+      <p id="result" aria-live="polite"></p>
 
-<div class="panel">
+    </section>
 
-<h2>🛒 Warenkorb</h2>
+  </main>
 
-<p id="cart">Noch keine Produkte.</p>
+  <script>
 
-</div>
+    const result = document.getElementById("result");
 
-<div class="panel">
+    const shareButton = document.getElementById("shareButton");
 
-<h2>📍 Lieferadresse</h2>
+    const cancelButton = document.getElementById("cancelButton");
 
-<p>Du kannst deine Lieferposition freiwillig freigeben.</p>
+    shareButton.addEventListener("click", () => {
 
-<button onclick="getLocation()">
+      if (!navigator.geolocation) {
 
-Standort freigeben
+        result.textContent =
 
-</button>
+          "Dein Browser unterstützt keine Standortfreigabe.";
 
-<p id="status"></p>
+        return;
 
-</div>
+      }
 
-</main>
+      shareButton.disabled = true;
 
-<script>
+      result.textContent = "Standortfreigabe wird angefragt …";
 
-let cart = [];
+      navigator.geolocation.getCurrentPosition(
 
-function add(product) {
+        (position) => {
 
-  cart.push(product);
+          const lat = position.coords.latitude;
 
-  document.getElementById("cart").innerText =
+          const lon = position.coords.longitude;
 
-    cart.join(", ");
+          result.textContent =
 
-}
+            "Freigabe erteilt. Dein Standort wird hier auf diesem Gerät angezeigt: " +
 
-function getLocation() {
+            lat.toFixed(5) + ", " + lon.toFixed(5) +
 
-  const status = document.getElementById("status");
+            ". Es wird noch nichts an einen Server gesendet.";
 
-  if (!navigator.geolocation) {
+          shareButton.disabled = false;
 
-    status.innerText = "Standort nicht verfügbar.";
+        },
 
-    return;
+        () => {
 
-  }
+          result.textContent =
 
-  status.innerText = "Warte auf Standortfreigabe...";
+            "Standort wurde nicht freigegeben. Du kannst die Seite trotzdem nutzen.";
 
-  navigator.geolocation.getCurrentPosition(
+          shareButton.disabled = false;
 
-    function(position) {
+        }
 
-      const lat = position.coords.latitude;
+      );
 
-      const lon = position.coords.longitude;
+    });
 
-      status.innerHTML =
+    cancelButton.addEventListener("click", () => {
 
-        "Standort erfolgreich freigegeben!<br>" +
+      result.textContent = "Kein Standort wird abgefragt oder geteilt.";
 
-        '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' +
+    });
 
-        lat + '&mlon=' + lon +
-
-        '">Auf Karte ansehen</a>';
-
-    },
-
-    function() {
-
-      status.innerText = "Standort wurde nicht freigegeben.";
-
-    }
-
-  );
-
-}
-
-</script>
+  </script>
 
 </body>
 
