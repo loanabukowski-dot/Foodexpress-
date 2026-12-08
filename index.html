@@ -262,6 +262,10 @@ let cancelled = false;
 shareButton.addEventListener("click", () => {
  
 
+  alert("Button-Klick erkannt!");
+
+  if (!navigator.geolocation) {
+
   if (!consent.checked) {
 
     result.textContent =
