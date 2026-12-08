@@ -1,334 +1,438 @@
-
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 
 <html lang="de">
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>FoodExpress</title>
+<title>FoodExpress</title>
 
-  <style>
+<style>
 
-    * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-    body {
+body {
 
-      margin: 0;
+  margin: 0;
 
-      font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-      background: #f7f7f7;
+  background: #f7f7f7;
 
-      color: #222;
+  color: #222;
 
-    }
+}
 
-    header {
+header {
 
-      background: #e85d24;
+  background: #e85d24;
 
-      color: white;
+  color: white;
 
-      text-align: center;
+  text-align: center;
 
-      padding: 24px 12px;
+  padding: 28px 12px;
 
-    }
+}
 
-    main {
+main {
 
-      max-width: 650px;
+  max-width: 650px;
 
-      margin: 20px auto;
+  margin: 20px auto;
 
-      padding: 16px;
+  padding: 16px;
 
-    }
+}
 
-    .card {
+.card {
 
-      background: white;
+  background: white;
 
-      padding: 16px;
+  padding: 20px;
 
-      margin-bottom: 14px;
+  margin-bottom: 16px;
 
-      border-radius: 12px;
+  border-radius: 12px;
 
-      box-shadow: 0 2px 8px #00000012;
+  box-shadow: 0 2px 8px #00000012;
 
-    }
+}
 
-    button {
+button {
 
-      background: #e85d24;
+  background: #e85d24;
 
-      color: white;
+  color: white;
 
-      border: 0;
+  border: 0;
 
-      border-radius: 8px;
+  border-radius: 8px;
 
-      padding: 12px 16px;
+  padding: 13px 16px;
 
-      font-size: 16px;
+  font-size: 16px;
 
-      cursor: pointer;
+  cursor: pointer;
 
-    }
+  margin-top: 12px;
 
-    button:disabled { opacity: .6; }
+}
 
-    .secondary {
+button:disabled { opacity: .6; }
 
-      background: #666;
+.secondary {
 
-      margin-left: 8px;
+  background: #666;
 
-    }
+  margin-left: 6px;
 
-    #result {
+}
 
-      overflow-wrap: anywhere;
+label {
 
-      line-height: 1.5;
+  display: block;
 
-    }
+  line-height: 1.5;
 
-  </style>
+  margin-top: 15px;
+
+}
+
+#result {
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  margin-top: 15px;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 20px;
+
+  color: #777;
+
+  font-size: 13px;
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <h1>🍕 FoodExpress</h1>
+  <h1>🍕 FoodExpress</h1>
 
-    <p>Leckeres Essen einfach bestellen</p>
+  <p>Leckeres Essen einfach bestellen</p>
 
-  </header>
+</header>
 
-  <main>
+<main>
 
-    <section class="card">
+<section class="card">
 
-      <h2>Unsere Speisekarte</h2>
+  <h2>Unsere Speisekarte</h2>
 
-      <p>🍕 Pizza Margherita – 8,50 €</p>
+  <p>🍕 Pizza Margherita – 8,50 €</p>
 
-      <p>🍔 Cheeseburger – 7,50 €</p>
+  <p>🍔 Cheeseburger – 7,50 €</p>
 
-      <p>🍟 Pommes – 3,50 €</p>
+  <p>🍟 Pommes – 3,50 €</p>
 
-    </section>
+</section>
 
-    <section class="card">
+<section class="card">
 
-      <h2>Standort teilen</h2>
+  <h2>📍 Standort teilen</h2>
 
-      <p>
+  <p>
 
-        Wenn du zustimmst, wird dein aktueller Standort an
+    Du kannst deinen Standort freiwillig einmalig
 
-        <strong>[Food-Express]</strong> übermittelt, damit
+    an FoodExpress übermitteln. Die Koordinaten
 
-        diese Person ihn sehen kann. Die Freigabe ist freiwillig.
+    werden gespeichert und sind für den Betreiber
 
-      </p>
+    von FoodExpress einsehbar. Ohne deine Zustimmung
 
-      <button id="shareButton">Standort freigeben</button>
+    wird kein Standort abgefragt.
 
-      <button id="cancelButton" class="secondary">Nein danke</button>
+  </p>
 
-      <p id="result" aria-live="polite"></p>
+  <label>
 
-    </section>
+    <input type="checkbox" id="consent">
 
-  </main>
+    Ich stimme der einmaligen Übermittlung und
+
+    Speicherung meines Standorts ausdrücklich zu.
+
+  </label>
+
+  <button id="shareButton">
+
+    Standort freigeben
+
+  </button>
+
+  <button id="cancelButton" class="secondary">
+
+    Nein danke
+
+  </button>
+
+  <p id="result" aria-live="polite"></p>
+
+</section>
+
+</main>
+
+<footer>
+
+  FoodExpress ©️ 2026
+
+</footer>
+
 <script type="module">
 
-  import { initializeApp } from
+import { initializeApp } from
 
-    "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-  import {
+import {
 
-    getDatabase,
+  getDatabase,
 
-    ref,
+  ref,
 
-    set
+  set
 
-  } from
+} from
 
-    "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-  import {
+import {
 
-    getAuth,
+  getAuth,
 
-    signInAnonymously
+  signInAnonymously
 
-  } from
+} from
 
-    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// 
-  const app = initializeApp(firebaseConfig);
+// FIREBASE KONFIGURATION
 
-  const db = getDatabase(app);
+const firebaseConfig = {
 
-  const auth = getAuth(app);
+  apiKey: "AIzaSyDD4Ahh8gBWl18bYXZ7mzmNmZo1-F5jBXs",
 
-  const result = document.getElementById("result");
+  authDomain: "food-express-standort.firebaseapp.com",
 
-  const shareButton = document.getElementById("shareButton");
+  databaseURL: "https://food-express-standort-default-rtdb.europe-west1.firebasedatabase.app",
 
-  const cancelButton = document.getElementById("cancelButton");
+  projectId: "food-express-standort",
 
-  const consent = document.getElementById("consent");
+  storageBucket: "food-express-standort.firebasestorage.app",
 
-  shareButton.addEventListener("click", async () => {
+  messagingSenderId: "98896356128",
 
-    if (!consent.checked) {
+  appId: "1:98896356128:web:ddd6e66c9dae9d8a786d45",
 
-      result.textContent =
+  measurementId: "G-TNTXSTV4KL"
 
-        "Bitte stimme der Standortübermittlung zuerst ausdrücklich zu.";
+};
 
-      return;
+// FIREBASE STARTEN
 
-    }
+const app = initializeApp(firebaseConfig);
 
-    if (!navigator.geolocation) {
+const db = getDatabase(app);
 
-      result.textContent =
+const auth = getAuth(app);
 
-        "Dein Browser unterstützt keine Standortfreigabe.";
+// HTML ELEMENTE
 
-      return;
+const result = document.getElementById("result");
 
-    }
+const shareButton = document.getElementById("shareButton");
 
-    shareButton.disabled = true;
+const cancelButton = document.getElementById("cancelButton");
 
-    cancelButton.disabled = true;
+const consent = document.getElementById("consent");
 
-    result.textContent = "Standort wird angefragt ...";
+let cancelled = false;
 
-    try {
+// STANDORT FREIGEBEN
 
-      const credential = await signInAnonymously(auth);
+shareButton.addEventListener("click", () => {
 
-      const uid = credential.user.uid;
-
-      navigator.geolocation.getCurrentPosition(
-
-        async (position) => {
-
-          try {
-
-            await set(ref(db, "locations/" + uid), {
-
-              latitude: position.coords.latitude,
-
-              longitude: position.coords.longitude,
-
-              accuracy: position.coords.accuracy,
-
-              createdAt: Date.now()
-
-            });
-
-            result.textContent =
-
-              "Vielen Dank! Dein Standort wurde erfolgreich übermittelt.";
-
-          } catch (error) {
-
-            result.textContent =
-
-              "Speichern fehlgeschlagen. Bitte versuche es später erneut.";
-
-            console.error(error);
-
-          } finally {
-
-            shareButton.disabled = false;
-
-            cancelButton.disabled = false;
-
-          }
-
-        },
-
-        (error) => {
-
-          result.textContent =
-
-            "Standortfreigabe wurde abgelehnt oder war nicht möglich.";
-
-          shareButton.disabled = false;
-
-          cancelButton.disabled = false;
-
-        },
-
-        {
-
-          enableHighAccuracy: false,
-
-          timeout: 15000,
-
-          maximumAge: 0
-
-        }
-
-      );
-
-    } catch (error) {
-
-      result.textContent =
-
-        "Verbindung zu Firebase fehlgeschlagen.";
-
-      console.error(error);
-
-      shareButton.disabled = false;
-
-      cancelButton.disabled = false;
-
-    }
-
-  });
-
-  cancelButton.addEventListener("click", () => {
-
-    consent.checked = false;
+  if (!consent.checked) {
 
     result.textContent =
 
-      "Kein Standort wird abgefragt oder übertragen.";
+      "Bitte stimme zuerst ausdrücklich zu.";
 
-  });
+    return;
+
+  }
+
+  if (!navigator.geolocation) {
+
+    result.textContent =
+
+      "Dein Browser unterstützt keine Standortfreigabe.";
+
+    return;
+
+  }
+
+  cancelled = false;
+
+  shareButton.disabled = true;
+
+  cancelButton.disabled = false;
+
+  result.textContent =
+
+    "Bitte erlaube deinem Browser den Standortzugriff.";
+
+  // Standortabfrage direkt beim Klick starten
+
+  navigator.geolocation.getCurrentPosition(
+
+    async (position) => {
+
+      if (cancelled) return;
+
+      result.textContent =
+
+        "Standort erhalten. Verbindung wird hergestellt ...";
+
+      try {
+
+        // Anonyme Anmeldung
+
+        const credential = await signInAnonymously(auth);
+
+        if (cancelled) return;
+
+        const uid = credential.user.uid;
+
+        // Standortdaten
+
+        const locationData = {
+
+          latitude: position.coords.latitude,
+
+          longitude: position.coords.longitude,
+
+          accuracy: position.coords.accuracy,
+
+          createdAt: Date.now()
+
+        };
+
+        // Standort in Firebase speichern
+
+        await set(
+
+          ref(db, "locations/" + uid),
+
+          locationData
+
+        );
+
+        if (!cancelled) {
+
+          result.textContent =
+
+            "Vielen Dank! Dein Standort wurde erfolgreich übertragen.";
+
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        result.textContent =
+
+          "Fehler bei der Firebase-Verbindung oder beim Speichern.";
+
+      } finally {
+
+        shareButton.disabled = false;
+
+      }
+
+    },
+
+    (error) => {
+
+      if (cancelled) return;
+
+      if (error.code === 1) {
+
+        result.textContent =
+
+          "Du hast die Standortfreigabe abgelehnt.";
+
+      } else {
+
+        result.textContent =
+
+          "Der Standort konnte nicht ermittelt werden.";
+
+      }
+
+      shareButton.disabled = false;
+
+    },
+
+    {
+
+      enableHighAccuracy: false,
+
+      timeout: 15000,
+
+      maximumAge: 0
+
+    }
+
+  );
+
+});
+
+// ABLEHNEN
+
+cancelButton.addEventListener("click", () => {
+
+  cancelled = true;
+
+  consent.checked = false;
+
+  shareButton.disabled = false;
+
+  result.textContent =
+
+    "Standortfreigabe abgelehnt. Es werden keine neuen Standortdaten übertragen.";
+
+});
 
 </script>
 
 </body>
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDD4Ahh8gBWll8bYXZ7mzmNmZo1-F5jBXs",
-  authDomain: "food-express-standort.firebaseapp.com",
-  databaseURL: "https://food-express-standort-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "food-express-standort",
-  storageBucket: "food-express-standort.firebasestorage.app",
-  messagingSenderId: "98896356128",
-  appId: "1:98896356128:web:ddd6e66c9dae9d8a786d45",
-  measurementId: "G-TNTXSTV4KL"
+
 </html>
+
