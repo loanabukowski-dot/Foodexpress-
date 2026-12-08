@@ -149,38 +149,17 @@ footer {
   <p>🍔 Cheeseburger – 7,50 €</p>
 
   <p>🍟 Pommes – 3,50 €</p>
-
-</section>
-
-<section class="card">
+ <section class="card">
 
   <h2>📍 Standort teilen</h2>
 
   <p>
 
-    Du kannst deinen Standort freiwillig einmalig
+    Mit deiner Zustimmung wird dein Standort einmalig
 
-    an FoodExpress übermitteln. Die Koordinaten
-
-    werden gespeichert und sind für den Betreiber
-
-    von FoodExpress einsehbar. Ohne deine Zustimmung
-
-    wird kein Standort abgefragt.
+    an FoodExpress übertragen und gespeichert.
 
   </p>
-
-  <p>
-
-  Wenn du auf „Standort freigeben“ klickst,
-
-  wirst du gefragt, ob du deinen Standort
-
-  einmalig an FoodExpress übertragen möchtest.
-
-  Die Übertragung erfolgt nur mit deiner Zustimmung.
-
-</p>
 
   <button id="shareButton">
 
@@ -197,6 +176,8 @@ footer {
   <p id="result" aria-live="polite"></p>
 
 </section>
+
+
 
 </main>
 
@@ -279,7 +260,7 @@ let cancelled = false;
 // STANDORT FREIGEBEN
 
 shareButton.addEventListener("click", () => {
- alert("Der Standort-Button funktioniert!");
+ 
 
   if (!consent.checked) {
 
