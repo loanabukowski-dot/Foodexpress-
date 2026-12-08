@@ -162,7 +162,7 @@ footer {
   </p>
 <button id="shareButton"
 
-onclick="alert('Der HTML-Button funktioniert!')">
+
 
   Standort freigeben
 
@@ -260,28 +260,31 @@ let cancelled = false;
 
 // STANDORT FREIGEBEN
 
-shareButton.addEventListener("click", () => {
- 
-
-  alert("Button-Klick erkannt!");
-
-  if (!navigator.geolocation) {
-
-  if (!consent.checked) {
-
-    result.textContent =
 
       "Bitte stimme zuerst ausdrücklich zu.";
 
     return;
 
   }
+ shareButton.addEventListener("click", () => {
 
-  if (!navigator.geolocation) {
+  result.textContent = "Standort wird angefragt ...";
 
-    result.textContent =
+  navigator.geolocation.getCurrentPosition(
 
-      "Dein Browser unterstützt keine Standortfreigabe.";
+    (position) => {
+      result.textContent =
+        "Standort funktioniert! Koordinaten wurden lokal erkannt.";
+    },
+
+    (error) => {
+      result.textContent =
+        "Standortfehler: " + error.message;
+    }
+
+  );
+
+});
 
     return;
 
